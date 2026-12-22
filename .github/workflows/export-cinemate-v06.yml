@@ -1,0 +1,38 @@
+
+name: Export CineMate v0.6 source
+
+on:
+  push:
+    paths:
+      - ".github/workflows/export-cinemate-v06.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract v0.6 archive
+        run: |
+          test -f CineMate-v0.6.zip
+          mkdir -p /tmp/cinemate-v06
+          unzip -q CineMate-v0.6.zip -d /tmp/cinemate-v06
+          test -n "$(find /tmp/cinemate-v06 -type f -print -quit)"
+
+      - name: Package extracted source
+        run: |
+          cd /tmp/cinemate-v06
+          zip -qr "$GITHUB_WORKSPACE/CineMate-v0.6-source.zip" .
+
+      - name: Upload source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinemate-v06-source
+          path: CineMate-v0.6-source.zip
+          if-no-files-found: error
+          retention-days: 1
