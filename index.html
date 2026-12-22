@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="CineMate — твій персональний кіножурнал">
+  <title>CineMate — твій кіножурнал</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">C</span><span>Cine<span>Mate</span></span></a>
+  <nav><button class="nav active" data-view="library">Моя бібліотека</button><button class="nav" data-view="discover">Знайти</button><button class="nav" data-view="recommendations">Рекомендації</button></nav>
+  <button class="icon-btn" id="settingsBtn" aria-label="Налаштування">⚙</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">ТВОЯ ОСОБИСТА КОЛЕКЦІЯ</p><h1>Кіно, яке<br><em>залишається з тобою.</em></h1><p class="sub">Збирай переглянуте, оцінюй і знаходь наступну історію.</p></div>
+    <div class="hero-art"><div class="reel">✦</div><div class="hero-note">YOUR<br><b>MOVIE<br>UNIVERSE</b></div></div>
+  </section>
+  <section class="stats" id="stats"></section>
+  <section id="libraryView" class="view">
+    <div class="section-head"><div><p class="eyebrow">ТВОЯ КОЛЕКЦІЯ</p><h2>Моя бібліотека</h2></div><div class="filters"><select id="typeFilter"><option value="all">Усе</option><option value="movie">Фільми</option><option value="tv">Серіали</option></select><select id="statusFilter"><option value="all">Усі статуси</option><option value="watched">Переглянуто</option><option value="watchlist">У планах</option></select></div></div>
+    <div id="libraryGrid" class="movie-grid"></div>
+  </section>
+  <section id="discoverView" class="view hidden">
+    <div class="section-head"><div><p class="eyebrow">ВІДКРИВАЙ НОВЕ</p><h2>Знайди своє кіно</h2></div></div>
+    <form id="searchForm" class="search"><input id="searchInput" placeholder="Назва фільму або серіалу…" autocomplete="off"><button class="primary">Шукати <span>→</span></button></form>
+    <div id="searchMeta" class="muted"></div><div id="searchGrid" class="movie-grid"></div>
+  </section>
+  <section id="recommendationsView" class="view hidden">
+    <div class="section-head"><div><p class="eyebrow">НА ОСНОВІ ТВОЇХ ОЦІНОК</p><h2>Може сподобатись</h2></div></div>
+    <p class="muted">Рекомендації формуються локально за жанрами фільмів і серіалів, які ти оцінив найвище.</p>
+    <div id="recommendGrid" class="movie-grid"></div>
+  </section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><p class="eyebrow">НАЛАШТУВАННЯ</p><h2>Підключення</h2>
+<label>TMDB API Read Access Token / API key<input id="tmdbKey" type="password" placeholder="Встав свій TMDB ключ"></label>
+<label>GitHub Personal Access Token<input id="ghToken" type="password" placeholder="Токен із дозволом Gists: write"></label>
+<label>GitHub Gist ID<input id="gistId" placeholder="Залиш порожнім, щоб створити новий"></label>
+<div class="modal-actions"><button id="saveSettings" class="primary">Зберегти</button><button id="syncNow" class="secondary">Синхронізувати зараз</button></div>
+<p class="hint">Ключі зберігаються лише в цьому браузері. Не додавай їх у репозиторій і не передавай іншим. Токен GitHub має доступ до Gist, тому використовуй окремий токен із мінімальними правами.</p>
+</div></div>
+<div id="toast" class="toast"></div>
+<footer><span>CineMate © 2026</span><span>Дані з TMDB · This product uses the TMDB API but is not endorsed or certified by TMDB.</span></footer>
+<script src="./app.js"></script>
+</body></html>
