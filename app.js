@@ -331,7 +331,7 @@ async function showDetails(id,type){$("#detailContent").innerHTML='<div class="e
 }catch(e){$("#detailContent").innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
 async function loadSeasonEpisodes(panel){
  if(!panel||panel.dataset.loaded==="1"||panel.dataset.loading==="1")return;
- const id=Number(panel.dataset.seriesId),season=Number(panel.dataset.seasonNumber),content=panel.querySelector(".episode-season-content");
+ const id=Number(panel.dataset.seriesId),season=Number(panel.dataset.seasonNumber),seriesTitle=panel.dataset.seriesTitle||"Серіал",content=panel.querySelector(".episode-season-content");
  if(!content)return;
  panel.dataset.loading="1";
  content.innerHTML='<p class="episode-loading">Завантажую список серій…</p>';
