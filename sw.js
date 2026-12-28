@@ -1,5 +1,5 @@
-const CACHE="cinemate-v132";
-const ASSETS=["./","./index.html","./style.css?v=132","./app.js?v=132","./mood.js?v=132","./manifest.webmanifest","./icons/icon.svg"];
+const CACHE="cinemate-v135";
+const ASSETS=["./","./index.html","./style.css?v=135","./app.js?v=135","./mood.js?v=135","./manifest.webmanifest","./icons/icon.svg"];
 
 self.addEventListener("install",e=>{
   self.skipWaiting();
