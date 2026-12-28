@@ -1,0 +1,19 @@
+{
+  "name": "cinemate",
+  "version": "0.9.0",
+  "private": true,
+  "description": "CineMate — твій персональний кіножурнал",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check app.js && node --check mood.js && node --check sw.js",
+    "lint": "node --check server.js && node --check app.js && node --check mood.js && node --check sw.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
